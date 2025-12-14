@@ -1,0 +1,24 @@
+apiVersion: v1
+items:
+- apiVersion: argoproj.io/v1alpha1
+  kind: AppProject
+  metadata:
+    creationTimestamp: "2025-12-14T18:18:51Z"
+    generation: 1
+    name: default
+    namespace: argocd
+    resourceVersion: "745"
+    uid: c86bac9e-71c9-417f-b35e-bd01ba43e7c8
+  spec:
+    clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+    destinations:
+    - namespace: '*'
+      server: '*'
+    sourceRepos:
+    - '*'
+  status: {}
+kind: List
+metadata:
+  resourceVersion: ""

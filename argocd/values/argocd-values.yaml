@@ -1,0 +1,75 @@
+# ArgoCD Helm Chart Values - Customized for Learning Environment
+# This configuration ensures ArgoCD runs in isolation with learning-friendly defaults
+
+# Global configuration
+global:
+  domain: argocd.local
+
+# Namespace configuration
+namespace: argocd
+
+# Disable auto-upgrade checks (good for learning)
+configs:
+  cm:
+    # Disable anonymous telemetry
+    application.instanceLabelKey: argocd.argoproj.io/instance
+    # Disable update checks
+    server.disable.auth: false
+    server.insecure: false
+
+# ArgoCD Server Configuration
+server:
+  # Service type for accessing the UI
+  service:
+    type: NodePort
+  
+  # Disable auth for learning (can be enabled later)
+  # Uncomment the line below to disable authentication
+  # extraArgs:
+  #   - --insecure
+
+# ArgoCD Repo Server Configuration
+repoServer:
+  # Resource limits for learning environment
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+# ArgoCD Application Controller Configuration
+controller:
+  # Resource limits for learning environment
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+# Dex (OIDC provider) - Disabled for learning
+dex:
+  enabled: false
+
+# Notifications - Keep it simple for learning
+notifications:
+  enabled: false
+
+# ArgoCD Arguments - For stable behavior
+argoCDServer:
+  insecure: false
+
+# Application resource tracking
+application:
+  instanceLabelKey: argocd.argoproj.io/instance
+
+# Keep it lightweight for learning
+replicaCount: 1
+
+# Persistent volume for ArgoCD data
+persistence:
+  enabled: true
+  size: 2Gi

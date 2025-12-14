@@ -1,0 +1,22 @@
+ArgoCD Backup Information
+=========================
+Backup Date: Sun Dec 14 13:31:40 EST 2025
+Backup Name: argocd-backup-20251214_133140
+Cluster Name: kind-argocd-kind-cluster
+Kubernetes Version: 
+
+Files Included:
+- applications.yaml: All ArgoCD Applications
+- repositories.yaml: All Git repositories configured in ArgoCD
+- projects.yaml: All ArgoCD AppProject definitions
+- config-cmd-params.yaml: ArgoCD server parameters
+- config-rbac.yaml: ArgoCD RBAC configuration
+- secret.yaml: ArgoCD secrets (handle with care!)
+- namespaces.yaml: All Kubernetes namespaces
+
+Restore Instructions:
+=====================
+1. Start your cluster: bash kind/scripts/start-cluster.sh
+2. Install ArgoCD: bash argocd/scripts/install-argocd.sh
+3. Restore backup: bash scripts/restore-argocd.sh argocd-backup-20251214_133140
+

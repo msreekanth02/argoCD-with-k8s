@@ -1,0 +1,19 @@
+apiVersion: kind.x-k8s.io/v1alpha4
+kind: Cluster
+name: ${CLUSTER_NAME}
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.27.0
+    extraPortMappings:
+    # HTTP port for Traefik Gateway
+    - containerPort: 30280
+      hostPort: 80
+      protocol: TCP
+    # HTTPS port for Traefik Gateway
+    - containerPort: 30344
+      hostPort: 443
+      protocol: TCP
+  - role: worker
+    image: kindest/node:v1.27.0
+  - role: worker
+    image: kindest/node:v1.27.0

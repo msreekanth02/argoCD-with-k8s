@@ -1,0 +1,70 @@
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Secrets and Sensitive Data
+*.secret
+secrets/
+credentials/
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Logs
+logs/
+*.log
+
+# Node modules (if using Node.js tools)
+node_modules/
+npm-debug.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Kubeconfig and cluster files
+kubeconfig
+kubeconfig-*
+*.kubeconfig
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraformrc
+
+# ArgoCD specific
+argocd/scripts/tmp/
+argocd/values/*.local.yaml
+
+# Kind cluster
+kind/clusters/
+kind/*.log
+
+# Generated files
+generated/
+build/
+dist/
+
+# Local overrides
+local/
+override/

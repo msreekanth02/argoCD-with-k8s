@@ -1,0 +1,24 @@
+apiVersion: v1
+data:
+  policy.csv: ""
+  policy.default: ""
+  policy.matchMode: glob
+  scopes: '[groups]'
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: argocd
+    meta.helm.sh/release-namespace: argocd
+  creationTimestamp: "2025-12-14T18:18:48Z"
+  labels:
+    app.kubernetes.io/component: server
+    app.kubernetes.io/instance: argocd
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: argocd-rbac-cm
+    app.kubernetes.io/part-of: argocd
+    app.kubernetes.io/version: v3.2.1
+    helm.sh/chart: argo-cd-9.1.7
+  name: argocd-rbac-cm
+  namespace: argocd
+  resourceVersion: "611"
+  uid: 3b5cbacf-c9f5-4ac4-b686-016a54cd057e
