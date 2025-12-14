@@ -4,7 +4,7 @@ A production-ready learning environment for ArgoCD and Kubernetes. Includes a lo
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 Ensure you have installed:
 - **Docker Desktop** (with Docker daemon running)
@@ -20,7 +20,7 @@ docker --version && kind --version && kubectl version --client && helm version
 
 ---
 
-## 🚀 Quick Start (3 Steps)
+## Quick Start (3 Steps)
 
 ### Step 1: Start the Cluster
 
@@ -73,7 +73,7 @@ kubectl -n argocd port-forward svc/argocd-server 8080:443 --address=127.0.0.1 &
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 argocd-with-k8s/
@@ -110,7 +110,7 @@ argocd-with-k8s/
 
 ---
 
-## 🔧 Common Operations
+## Common Operations
 
 ### Start with Backup & Restore
 
@@ -172,7 +172,7 @@ ARGOCD_PASSWORD=<new-password>
 
 ---
 
-## 🔐 Credentials & Configuration
+## Credentials & Configuration
 
 ### .env File Format
 
@@ -189,33 +189,33 @@ ARGOCD_PORT=8080
 
 ### Security Notes
 
-- ✅ `.env` is in `.gitignore` - NEVER commit credentials to git
-- ✅ Passwords are bcrypt-hashed in Kubernetes secrets
-- ✅ Auto-rotate passwords on every restore
-- ✅ Use HTTPS (port 443) for all connections
-- ⚠️ Keep `.env` file secure and don't share it
+- `.env` is in `.gitignore` - NEVER commit credentials to git
+- Passwords are bcrypt-hashed in Kubernetes secrets
+- Auto-rotate passwords on every restore
+- Use HTTPS (port 443) for all connections
+- Keep `.env` file secure and don't share it
 
 ---
 
-## 📊 Backup & Restore Details
+## Backup & Restore Details
 
 ### What Gets Backed Up?
 
 ```
-✅ All ArgoCD configurations:
+All ArgoCD configurations:
    - Applications
    - Projects
    - Repositories
    - RBAC config
    - Command parameters
 
-✅ All Kubernetes secrets:
+All Kubernetes secrets:
    - Repository credentials
    - TLS certificates
    - Encryption keys
    - Admin password hash
 
-❌ NOT backed up:
+NOT backed up:
    - Cluster node data
    - Docker images
    - Application state/data
@@ -234,7 +234,7 @@ ARGOCD_PORT=8080
 
 ---
 
-## 🧪 Testing & Troubleshooting
+## Testing & Troubleshooting
 
 ### Test ArgoCD Connectivity
 
@@ -298,7 +298,7 @@ bash scripts/cluster-start.sh
 
 ---
 
-## 🔄 Full Workflow Example
+## Full Workflow Example
 
 ### Development Cycle
 
@@ -339,7 +339,7 @@ kubectl -n argocd get repositories
 
 ---
 
-## 📝 Environment Variables
+## Environment Variables
 
 Load environment from `.env`:
 ```bash
@@ -360,7 +360,7 @@ echo $ARGOCD_SERVER
 
 ---
 
-## 🛠️ Customization
+## Customization
 
 ### Cluster Configuration
 
@@ -385,7 +385,7 @@ Edit `argocd/values/argocd-values.yaml`:
 
 ---
 
-## 📚 Additional Resources
+## Additional Resources
 
 - [ArgoCD Official Docs](https://argo-cd.readthedocs.io/)
 - [Kind Documentation](https://kind.sigs.k8s.io/)
@@ -394,21 +394,21 @@ Edit `argocd/values/argocd-values.yaml`:
 
 ---
 
-## 📄 License
+## License
 
 MIT License - See [LICENSE](LICENSE) file
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-- ✅ **One-command setup**: `bash scripts/cluster-start.sh`
-- ✅ **Data persistence**: Automatic backup and restore
-- ✅ **Security**: bcrypt password hashing, automatic rotation
-- ✅ **Multiple backups**: Store and restore any backup point
-- ✅ **Production-like**: 3-node cluster, proper RBAC, TLS
-- ✅ **Local development**: No cloud costs, full control
-- ✅ **GitOps ready**: Complete ArgoCD setup with examples
+- **One-command setup**: `bash scripts/cluster-start.sh`
+- **Data persistence**: Automatic backup and restore
+- **Security**: bcrypt password hashing, automatic rotation
+- **Multiple backups**: Store and restore any backup point
+- **Production-like**: 3-node cluster, proper RBAC, TLS
+- **Local development**: No cloud costs, full control
+- **GitOps ready**: Complete ArgoCD setup with examples
 
 ---
 
